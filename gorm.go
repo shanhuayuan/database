@@ -3,11 +3,23 @@ package database
 import (
 	"errors"
 
+	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
 )
 
 type GormStore struct {
 	Client *gorm.DB
+}
+
+func NewGormStore(config *StoreConfig) (*GormStore, error) {
+	dsn := config.ToDsn()
+	db, err := gorm.Open(mysql.Open(dsn), &gorm.Config{})
+
+	if err != nil {
+		return nil, err
+	}
+
+	return &GormStore{Client: db}, nil
 }
 
 func (g *GormStore) CreateTable(table any) error {
