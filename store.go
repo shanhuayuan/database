@@ -5,18 +5,15 @@ import (
 )
 
 type StoreConfig struct {
+	Host     string
 	User     string
 	Password string
 	Port     string
 	Database string
 }
 
-type DropTableOption struct {
-	TableName string `uri:"tableName"`
-}
-
 func (c *StoreConfig) ToDsn() string {
-	return fmt.Sprintf("%s:%s@tcp(mysql:%s)/%s?charset=utf8mb4&parseTime=True&loc=Local", c.User, c.Password, c.Port, c.Database)
+	return fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=True&loc=Local", c.User, c.Password, c.Host, c.Port, c.Database)
 }
 
 type Store interface {
