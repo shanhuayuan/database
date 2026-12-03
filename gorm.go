@@ -65,3 +65,18 @@ func (g *GormStore) IsEntryExist(entry any) (bool, error) {
 
 	return true, nil
 }
+
+func (g *GormStore) Paginate(query any, result any, option PageOption) (*PageData, error) {
+	offset := option.Offset()
+	var total int64
+
+	if err := g.Client.Model(result).Where(query).Count(&total).Offset(offset).Limit(option.Size).Find(result).Error; err != nil {
+		return nil, err
+	}
+
+	totalPage := option.TotalPage(total)
+
+	p := NewPageData(result, option.Page, total, totalPage, option.Size)
+
+	return p, nil
+}

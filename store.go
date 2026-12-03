@@ -26,4 +26,5 @@ type Store interface {
 	TakeEntry(entry any) error
 	FindEntry(query any, result any) error
 	IsEntryExist(entry any) (bool, error)
+	Paginate(entry any, result any, option PageOption) (*PageData, error)
 }

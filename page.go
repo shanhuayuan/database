@@ -32,12 +32,24 @@ func NewPageOption(page, size int) PageOption {
 	return PageOption{Page: page, Size: size}
 }
 
-type PageData[T any] struct {
-	Data  []T   `json:"data"`
-	Total int64 `json:"total"`
-
+type PageData struct {
+	Data       any `json:"data"`
 	PageNumber int `json:"pageNumber"` // 当前页码
 
-	PageSize  int `json:"pageSize"`  // 每页条数
-	TotalPage int `json:"totalPage"` // 总页数
+	Total     int64 `json:"total"`     // 总数据量
+	TotalPage int   `json:"totalPage"` // 总页数
+
+	PageSize int `json:"pageSize"` // 每页最大数据量
+}
+
+func NewPageData(data any, pageNumber int, total int64, totalPage int, pageSize int) *PageData {
+	return &PageData{
+		Data:       data,
+		PageNumber: pageNumber,
+
+		Total:     total,
+		TotalPage: totalPage,
+
+		PageSize: pageSize,
+	}
 }
